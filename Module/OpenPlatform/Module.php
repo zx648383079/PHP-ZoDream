@@ -7,14 +7,11 @@ use Module\OpenPlatform\Domain\Listeners\TokenListener;
 use Module\OpenPlatform\Domain\Migrations\CreateOpenPlatformTables;
 use Module\OpenPlatform\Domain\Platform;
 use Zodream\Disk\File;
-use Zodream\Domain\Access\JWTAuth;
 use Zodream\Infrastructure\Contracts\Http\Output;
 use Zodream\Infrastructure\Contracts\HttpContext;
-use Zodream\Infrastructure\Contracts\Response\JsonResponse;
 use Zodream\Route\Controller\ICustomRouteModule;
 use Zodream\Route\Controller\Module as BaseModule;
 use Zodream\Route\ModuleRoute;
-use Zodream\Route\Response\Rest;
 use Zodream\Route\Response\RestResponse;
 
 final class Module extends BaseModule implements ICustomRouteModule {
@@ -61,8 +58,6 @@ final class Module extends BaseModule implements ICustomRouteModule {
      * @throws \Exception
      */
     protected function invokeWithPlatform(string $module, string $path, string $fullPath, HttpContext $context) {
-        app()->scoped('auth', JWTAuth::class);
-        app()->scoped(JsonResponse::class, Rest::class);
         try {
             $platform = Platform::createAuto();
             if (!$platform->verifyRule($module, $fullPath)) {

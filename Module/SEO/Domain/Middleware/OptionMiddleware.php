@@ -3,12 +3,10 @@ declare(strict_types=1);
 namespace Module\SEO\Domain\Middleware;
 
 use Infrastructure\Bot;
-use Module\OpenPlatform\Domain\Platform;
 use Module\SEO\Domain\Option;
 use Zodream\Infrastructure\Contracts\Http\Input;
 use Zodream\Infrastructure\Contracts\HttpContext;
 use Zodream\Service\Middleware\MiddlewareInterface;
-use Zodream\Domain\Access\JWTAuth;
 
 class OptionMiddleware implements MiddlewareInterface {
 
@@ -38,9 +36,6 @@ class OptionMiddleware implements MiddlewareInterface {
         $routes = explode('/', $path);
         if (in_array('admin', $routes)) {
             return true;
-        }
-        if (Platform::isRestApi($routes)) {
-            app()->scoped('auth', JWTAuth::class);
         }
         if (auth()->guest()) {
             return in_array($routes[0], ['auth']);
