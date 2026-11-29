@@ -23,7 +23,7 @@ class Setting {
             $this->__attributes = UserMetaModel::getArr(self::KEY);
         }
         if (empty($this->__attributes)) {
-            $this->init();
+            $this->initialize();
         } else {
             $this->isNew = false;
         }
@@ -36,7 +36,7 @@ class Setting {
         return $this;
     }
 
-    public function init() {
+    public function initialize() {
         if (empty($this->__attributes)) {
             $this->__attributes = [
                 'theme' => 0,

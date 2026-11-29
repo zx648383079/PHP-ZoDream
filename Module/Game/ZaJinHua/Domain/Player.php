@@ -12,24 +12,25 @@ class Player {
     const STATUS_FAILURE = 3; // 失败
     const STATUS_WINNER = 4; // 胜利
 
-    protected $name = '玩家';
+    protected string $name = '玩家';
 
-    public $pokers = [];
+    public array $pokers = [];
 
-    public $isWatch = false;
+    public bool $isWatch = false;
 
-    public $status = self::STATUS_NONE;
+    public int $status = self::STATUS_NONE;
     /**
      * @var Player
      */
-    public $rival;
+    public Player|null $rival = null;
 
     /**
      * @var Room
      */
-    public $room;
+    public Room|null $room = null;
 
-    public function begin(Room $room, $money) {
+    public function begin(
+        Room $room, int $money) {
         $this->room = $room;
         $room->bet($this, $money);
     }
@@ -53,12 +54,12 @@ class Player {
         $this->room->with($this);
     }
 
-    public function fillAction($money) {
+    public function fillAction(int $money) {
         $this->bet($money);
         $this->room->fill($this, $money);
     }
 
-    public function bet($money) {
+    public function bet(int $money) {
         if ($money < $this->room->min) {
             throw new Exception(sprintf('下注不能低于 %s ', $this->room->min));
         }
@@ -75,7 +76,7 @@ class Player {
         if (count($this->room->all()) < 3) {
             return $this->openAction();
         }
-        $this->bet($this, $this->room->min);
+        $this->bet($this->room->min);
         $this->room->compare($this);
     }
 
@@ -87,7 +88,7 @@ class Player {
         $this->room->compare($this);
     }
 
-    public function invoke($action, $money = 0) {
+    public function invoke(string $action, int $money = 0) {
         if ($this->status === self::STATUS_WAITE) {
             return;
         }

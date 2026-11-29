@@ -11,7 +11,9 @@
 
 Linux 
 ```shell
-php artisan schedule /dev/null 2>&1
+crontab -e
+
+* * * * * /usr/local/php/bin/php /data/www/artisan schedule>> /dev/null 2>&1
 ```
 
 Windows 请手动添加计划任务

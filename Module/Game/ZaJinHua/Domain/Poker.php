@@ -18,7 +18,7 @@ class Poker {
         return $args;
     }
 
-    public function assign(array $args, $num = 2) {
+    public function assign(array $args, int $num = 2) {
         $data = [];
         for ($i = 0; $i < $num; $i ++) {
             $data[] = [
@@ -30,7 +30,7 @@ class Poker {
         return $data;
     }
 
-    public function getSingleScore($item) {
+    public function getSingleScore(string $item) {
         $color = mb_substr($item, 0, 1);
         $poker = mb_substr($item, 1);
         return [4 - array_search($color, self::COLORS), (13 - array_search($poker, self::POKERS))];
@@ -158,7 +158,7 @@ class Poker {
         return $winner;
     }
 
-    public function compare($one, $two) {
+    public function compare(array $one, array $two): bool {
         return $this->getWinner([$one, $two]) < 1;
     }
 }

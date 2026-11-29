@@ -20,20 +20,20 @@ class Room implements IteratorAggregate {
     /**
      * @var Banker
      */
-    public $banker;
+    public Banker|null $banker = null;
 
     /**
      * @var Player[]
      */
-    public $players = [];
+    public array $players = [];
 
-    public $pool = 0;
+    public int $pool = 0;
 
-    public $min = 0;
+    public int $min = 0;
 
-    public $records = [];
+    public array $records = [];
 
-    public $max = 0;
+    public int $max = 0;
 
     /**
      * @param Banker $banker
@@ -64,7 +64,7 @@ class Room implements IteratorAggregate {
      * @param $money
      * @return bool
      */
-    public function begin($money) {
+    public function begin(int $money) {
         foreach ($this->all() as $player) {
             if ($player->begin($this, $money) === false) {
                 $this->removePlayer($player);
@@ -116,7 +116,7 @@ class Room implements IteratorAggregate {
         $this->banker->withAction();
     }
 
-    public function fill(Player $player, $money) {
+    public function fill(Player $player, int $money) {
         $this->addRecord($player, self::TYPE_ADD, $money, '加注');
         $this->min = $money;
         if ($player->eq($this->banker)) {
@@ -146,7 +146,7 @@ class Room implements IteratorAggregate {
             sprintf('与 【%s】 比牌胜利', $other->getName()));
     }
 
-    public function bet(Player $player, $money) {
+    public function bet(Player $player, int $money) {
         $this->pool += $money;
         if ($this->max > 0 && $this->pool >= $this->max) {
             $this->addRecord($this->banker, self::TYPE_OPEN, 0,
@@ -167,13 +167,13 @@ class Room implements IteratorAggregate {
         }
     }
 
-    public function addRecord(Player $player, $type, $money, $remark) {
+    public function addRecord(Player $player, int $type, int $money, string $remark) {
         $player = $player->getName();
         $this->records[] = compact('player', 'type', 'money', 'remark');
     }
 
 
-    public static function createSingle($money) {
+    public static function createSingle(int $money) {
         $room = new Room();
         $player = new Player();
         $room->setBanker(new Banker())->addPlayer($player);
@@ -195,7 +195,7 @@ class Room implements IteratorAggregate {
     /**
      * @return ArrayIterator|\Traversable
      */
-    public function getIterator() {
+    public function getIterator(): ArrayIterator {
         return new ArrayIterator($this->all());
     }
 }

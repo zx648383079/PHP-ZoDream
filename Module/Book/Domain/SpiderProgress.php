@@ -20,7 +20,7 @@ class SpiderProgress extends Progress {
         return $this->options['spider'];
     }
 
-    public function init() {
+    public function initialize() {
         $book = $this->options['book'];
         $spider = $this->getSpider();
         if (!isset($book['chapters'])) {

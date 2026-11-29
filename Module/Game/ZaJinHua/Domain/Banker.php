@@ -7,5 +7,5 @@ namespace Module\Game\ZaJinHua\Domain;
  * @package Module\Game\ZaJinHua\Domain
  */
 class Banker extends Player {
-    protected $name = '庄家';
+    protected string $name = '庄家';
 }
