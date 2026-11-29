@@ -25,7 +25,7 @@ final class Module extends BaseModule implements ICustomRouteModule {
         return new CreateOpenPlatformTables();
     }
 
-    public function invokeRoute($path, HttpContext $context): null|string|Output {
+    public function invokeRoute(string $path, HttpContext $context): null|string|Output {
         if (self::$isBooted) {
             return null;
         }

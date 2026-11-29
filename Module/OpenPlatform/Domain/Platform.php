@@ -366,4 +366,20 @@ class Platform implements IAuthPlatform {
     public static function isPlatform(): bool {
         return app()->has(static::PLATFORM_KEY);
     }
+
+    /**
+     * 根据路径判断是否是 RestApi
+     */
+    public static function isRestApi(string|array $routes): bool {
+        if (is_string($routes)) {
+            $routes = explode('/', trim($routes, '/'));
+        }
+        if ($routes[0] !== 'open' || count($routes) < 2) {
+            return false;
+        }
+        if (in_array($routes[1], ['admin', 'authorize', 'platform'])) {
+            return false;
+        }
+        return true;
+    }
 }

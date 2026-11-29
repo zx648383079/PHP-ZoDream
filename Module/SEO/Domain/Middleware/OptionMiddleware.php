@@ -3,10 +3,12 @@ declare(strict_types=1);
 namespace Module\SEO\Domain\Middleware;
 
 use Infrastructure\Bot;
+use Module\OpenPlatform\Domain\Platform;
 use Module\SEO\Domain\Option;
 use Zodream\Infrastructure\Contracts\Http\Input;
 use Zodream\Infrastructure\Contracts\HttpContext;
 use Zodream\Service\Middleware\MiddlewareInterface;
+use Zodream\Domain\Access\JWTAuth;
 
 class OptionMiddleware implements MiddlewareInterface {
 
@@ -15,6 +17,9 @@ class OptionMiddleware implements MiddlewareInterface {
     public function handle(HttpContext $context, callable $next) {
         /** @var Input $request */
         $request = $context['request'];
+        if ($request->isCli()) {
+            return $next($context);
+        }
         if (Bot::disallowSpider($request->server('HTTP_USER_AGENT', '-'))) {
             return response()->statusCode(400)->str('Robots not allowed ');
         }
@@ -33,6 +38,9 @@ class OptionMiddleware implements MiddlewareInterface {
         $routes = explode('/', $path);
         if (in_array('admin', $routes)) {
             return true;
+        }
+        if (Platform::isRestApi($routes)) {
+            app()->scoped('auth', JWTAuth::class);
         }
         if (auth()->guest()) {
             return in_array($routes[0], ['auth']);

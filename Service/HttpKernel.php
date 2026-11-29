@@ -23,6 +23,7 @@ class HttpKernel extends Kernel {
             $this->middleware[] = CSRFMiddleware::class;
         }
         $this->middleware[] = OptionMiddleware::class;
+        // 中间件判断是否登录请在此之后插入
         if ($this->app->make('app.module') !== 'Home') {
             return;
         }
