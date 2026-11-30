@@ -16,6 +16,7 @@ use Zodream\Infrastructure\Sync\Lock;
 use Module\OpenPlatform\Domain\Platform;
 use Zodream\Infrastructure\Contracts\Response\JsonResponse;
 use Zodream\Route\Response\Rest;
+use Zodream\Domain\Access\JWTAuth;
 
 class HttpKernel extends Kernel {
 
