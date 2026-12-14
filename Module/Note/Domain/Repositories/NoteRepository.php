@@ -223,7 +223,7 @@ final class NoteRepository {
 
     public static function change(int $id, array $data) {
         $model = NoteEntity::findOrThrow($id);
-        $maps = ['is_notice'];
+        $maps = ['topic_id'];
         foreach ($data as $action => $val) {
             if (is_int($action)) {
                 if (empty($val)) {

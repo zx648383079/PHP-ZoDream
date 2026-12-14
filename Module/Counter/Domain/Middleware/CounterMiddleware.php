@@ -30,7 +30,7 @@ class CounterMiddleware implements MiddlewareInterface {
             || str_starts_with($path, 'to')
             || str_starts_with($path, 'admin.php')
             || str_ends_with($path, 'keep-alive')
-            || str_contains($path, 'open/batch')
+            || str_contains($path, '/batch')
             || strpos($path, 'admin') > 3) {
             return;
         }
