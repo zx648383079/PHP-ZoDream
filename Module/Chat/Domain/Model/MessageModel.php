@@ -31,6 +31,7 @@ class MessageModel extends Model {
     const TYPE_VOICE = 3;
     const TYPE_FILE = 4;
     const TYPE_BONUS = 5; //红包
+    const TYPE_FORWARD = 6; //批量转发
 
     const STATUS_NONE = 0;
     const STATUS_READ = 1;  //已读

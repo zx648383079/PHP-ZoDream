@@ -18,6 +18,16 @@ class MessageController extends Controller {
         );
     }
 
+    public function sendAction(int $type, int $id, int $kind, string $content) {
+        try {
+            return $this->renderData(
+                MessageRepository::send($type, $id, auth()->id(), $kind, $content)
+            );
+        } catch (\Exception $ex) {
+            return $this->renderFailure($ex->getMessage());
+        }
+    }
+
     public function sendTextAction(int $type, int $id, string $content) {
         try {
             return $this->renderData(
@@ -75,5 +85,9 @@ class MessageController extends Controller {
         } catch (\Exception $ex) {
             return $this->renderFailure($ex->getMessage());
         }
+    }
+
+    public function typingAction() {
+        return $this->renderData(true);
     }
 }
