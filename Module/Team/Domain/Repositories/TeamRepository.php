@@ -6,13 +6,21 @@ use Domain\Model\SearchModel;
 use Module\Team\Domain\Entities\TeamUserEntity;
 use Module\Team\Domain\Entities\TeamEntity;
 use Module\Auth\Domain\Repositories\UserRepository;
-use Module\Auth\Domain\Repositories\ApplyRepository;
+use Module\Auth\Domain\Advanced\ApplyRepository;
 use Domain\Constants;
 use Module\Team\Domain\Events\DisbandTeam;
 use Infrastructure\LinkRule;
 use Module\Auth\Domain\Repositories\BulletinRepository;
 
 final class TeamRepository {
+    const ROLE_OWNER = 99;
+    const ROLE_MANAGE = 98;
+    const ROLE_MEMBER = 99;
+
+    const STATUS_NONE = 0;
+    const STATUS_MUTED = 1;
+    const STATUS_NORMAL = 5;
+
     public static function all() {
         $ids = TeamUserEntity::where('user_id', auth()->id())->pluck('team_id');
         return self::getAny($ids);
@@ -84,8 +92,8 @@ final class TeamRepository {
             'team_id' => $id,
             'user_id' => $userModel->id,
             'name' => $userModel->name,
-            'role_id' => 0,
-            'status' => 5,
+            'role_id' => self::ROLE_MEMBER,
+            'status' => self::STATUS_NORMAL,
         ]);
         ApplyRepository::receive($user, Constants::TYPE_TEAM, $id, ApplyRepository::STATUS_CONFIRM);
     }
@@ -121,10 +129,30 @@ final class TeamRepository {
             'user_id' => $model->user_id,
             'name' => auth()->user()->name,
             'team_id' => $model->id,
-            'role_id' => 99,
-            'status' => 5,
+            'role_id' => self::ROLE_OWNER,
+            'status' => self::STATUS_NORMAL,
         ]);
         return $model;
+    }
+
+    public static function leave(int $id) {
+        $model = TeamUserEntity::where('team_id', $id)->where('user_id', auth()->id())->first();
+        if (!$model || $model->role_id == self::ROLE_OWNER) {
+            throw new \Exception('群主不能直接退出，请先转让群主或解散群组');
+        }
+        $model->delete();
+    }
+
+    public static function kick(int $id, int $user) {
+        $self = TeamUserEntity::where('team_id', $id)->where('user_id', auth()->id())->first();
+        if (!$self || $self->role_id === self::ROLE_MEMBER) {
+            throw new \Exception('无权限操作');
+        }
+        $model = TeamUserEntity::where('team_id', $id)->where('user_id', $user)->first();
+        if (!$model || $model->role_id != self::ROLE_MEMBER) {
+            throw new \Exception('不能踢出群主');
+        }
+        $model->delete();
     }
 
     /**

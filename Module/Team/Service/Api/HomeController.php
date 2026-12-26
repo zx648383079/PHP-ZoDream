@@ -68,6 +68,24 @@ class HomeController extends Controller {
         }
     }
 
+    public function leaveAction(int $id) {
+        try {
+            TeamRepository::leave($id);
+            return $this->renderData(true);
+        } catch (\Exception $ex) {
+            return $this->renderFailure($ex->getMessage());
+        }
+    }
+
+    public function kickAction(int $id, int $user) {
+        try {
+            TeamRepository::kick($id, $user);
+            return $this->renderData(true);
+        } catch (\Exception $ex) {
+            return $this->renderFailure($ex->getMessage());
+        }
+    }
+
     public function disbandAction(int $id) {
         try {
             TeamRepository::disband($id);
