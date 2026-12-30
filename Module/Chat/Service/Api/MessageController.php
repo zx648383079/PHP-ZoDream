@@ -78,9 +78,9 @@ class MessageController extends Controller {
         }
     }
 
-    public function revokeAction(int $id) {
+    public function revokeAction(int $type, int $id, int $message) {
         try {
-            MessageRepository::revoke($id);
+            MessageRepository::revoke($message);
             return $this->renderData(true);
         } catch (\Exception $ex) {
             return $this->renderFailure($ex->getMessage());
